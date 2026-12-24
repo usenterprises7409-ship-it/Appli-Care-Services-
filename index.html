@@ -447,7 +447,7 @@
         <div class="thumb-wrap">
           <img src="${s.img}"
             srcset="${s.img.replace("w=800", "w=480")} 480w, ${s.img.replace("w=800", "w=655")} 655w, ${s.img.replace("w=800", "w=800")} 800w"
-            sizes="(max-width: 900px) 100vw, 380px"
+            sizes="(max-width: 900px) calc(100vw - 36px), 360px"
             alt="${s.title}" loading="lazy" width="800" height="396"
             onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
           <div class="thumb-fallback">${s.title}</div>
