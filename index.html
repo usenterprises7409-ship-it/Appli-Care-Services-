@@ -112,7 +112,7 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
     }
     .thumb-wrap {
-      position: relative; height: 185px; background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      position: relative; height: 185px; aspect-ratio: 3 / 2; background: linear-gradient(135deg, #dbeafe, #e0f2fe);
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -201,7 +201,7 @@
     </div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" role="main">
 
   <section id="home" class="hero">
     <div class="container hero-grid">
@@ -216,7 +216,7 @@
         </div>
       </div>
       <div class="hero-card">
-        <h3>Service Highlights</h3>
+        <h2>Service Highlights</h2>
         <ul>
           <li>Verified technicians across NCR</li>
           <li>Transparent inspection &amp; upfront quotes</li>
@@ -388,47 +388,47 @@
       {
         title: "Front Load Washing Machine Repair Service",
         desc: "Drum noise, drainage blockage, door lock faults, PCB issues, and vibration repair.",
-        img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Top Load Washing Machine Repair Service",
         desc: "Spin motor repair, water inlet valve replacement, agitator faults, and sensor checks.",
-        img: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Semi-Automatic Washing Machine Repair",
         desc: "Wash timer, twin-tub motor rewinding, belt replacement, and drain switch service.",
-        img: "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Microwave Oven Repair Service",
         desc: "Heating faults, magnetron checks, turntable repair, keypad issues, and spark fixes.",
-        img: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Dishwasher Repair Service",
         desc: "Spray arm cleaning, pump drainage, heating element checks, and leak resolution.",
-        img: "https://images.unsplash.com/photo-1581622558663-b2e33377dfb2?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1581622558663-b2e33377dfb2?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Gas Hob & Stove Repair Service",
         desc: "Auto-ignition repair, burner cleaning, gas leakage check, and knob replacement.",
-        img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "Kitchen Chimney Service & Repair",
         desc: "Deep degreasing, baffle/filter cleaning, suction motor service, and ducting fixes.",
-        img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "AC Installation & Repair Service",
         desc: "Split & window AC installation, uninstallation, gas refilling, jet servicing, and PCB repair.",
-        img: "https://images.unsplash.com/photo-1631545806609-410444c5989a?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1631545806609-410444c5989a?auto=format&fit=crop&w=800&h=533&q=80"
       },
       {
         title: "All Appliances Repair & Installation",
         desc: "Complete doorstep troubleshooting and setup for refrigerators, geysers, and home appliances.",
-        img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+        img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&h=533&q=80"
       }
     ];
 
@@ -446,9 +446,9 @@
       card.innerHTML = `
         <div class="thumb-wrap">
           <img src="${s.img}"
-            srcset="${s.img.replace("w=800", "w=480")} 480w, ${s.img.replace("w=800", "w=655")} 655w, ${s.img.replace("w=800", "w=800")} 800w"
+            srcset="${s.img.replace("w=800&h=533", "w=480&h=320")} 480w, ${s.img.replace("w=800&h=533", "w=655&h=436")} 655w, ${s.img.replace("w=800&h=533", "w=800&h=533")} 800w"
             sizes="(max-width: 900px) calc(100vw - 36px), 360px"
-            alt="${s.title}" loading="lazy" width="800" height="396"
+            alt="${s.title}" loading="lazy" decoding="async" width="800" height="533"
             onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
           <div class="thumb-fallback">${s.title}</div>
         </div>
