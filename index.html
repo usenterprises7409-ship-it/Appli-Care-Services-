@@ -459,7 +459,7 @@
           <div class="card-actions">
             <button class="btn btn-outline btn-sm" type="button" onclick="bookService('${s.title.replace(/'/g, "\\'")}')">Book Now</button>
             <button class="btn btn-call btn-sm" type="button" onclick="handleCall()">Call</button>
-            <button class="btn btn-wa btn-sm" type="button" onclick="handleWhatsApp('Hello Appli Care Services, I need ${encodeURIComponent(s.title)}.')">WhatsApp</button>
+            <button class="btn btn-wa btn-sm" type="button" onclick="handleWhatsApp('Hello Appli Care Services, I need ${s.title}.')">WhatsApp</button>
           </div>
         </div>
       `;
@@ -525,7 +525,7 @@
     }
 
     function handleSMS(customText) {
-      const text = decodeURIComponent(customText || buildBookingText());
+      const text = customText || buildBookingText();
       copyText(text);
       showToast("SMS booking text copied");
       const href = "sms:" + PHONE_E164 + "?body=" + encodeURIComponent(text);
@@ -539,7 +539,7 @@
     }
 
     function handleWhatsApp(customText) {
-      const text = decodeURIComponent(customText || buildBookingText());
+      const text = customText || buildBookingText();
       const url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
       window.open(url, "_blank", "noopener,noreferrer");
     }
